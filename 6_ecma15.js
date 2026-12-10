@@ -24,15 +24,15 @@
 // console.log(name);
 
 //? ex2: with the help of let keyword
-const name = "thapa";
+// const name = "thapa";
 
-if (true) {
-  const name = "vinod";
-  console.log(name);
-}
+// if (true) {
+//   const name = "vinod";
+//   console.log(name);
+// }
 
-//name = "technical";
-console.log(name);
+// //name = "technical";
+// console.log(name);
 
 // var
 // if (true) {
@@ -63,15 +63,21 @@ console.log(name);
 
 //? String Interpolation:  Template strings support string interpolation, allowing you to embed expressions directly within the string. Interpolated expressions are enclosed in ${}
 
-// let age = 30;
+// let age = 21;
+// let message = `I am ${age} years old`
+// console.log(message);
+
+
 
 // // String interpolation with variable
 
 //? Expression Evaluation: Template expressions can include any valid JavaScript expression.
 
 //! Practice Time
-// console.log("5 * " + num + " = " + 5 * num);
+// // console.log("5 * " + num + " = " + 5 * num);
 // let num = 5;
+// console.log("5 * " + num + " = " + 5 * num);
+
 // console.log(`5 * ${num} = ${5 * num}`);
 
 //? Advantages:
@@ -83,6 +89,14 @@ console.log(name);
 
 //? Multi-line Support: Creating multi-line strings is more straightforward.
 
+// let multiLineParameters = `Hey
+//    My name is Tanya
+//    I am 21 years old
+// `
+
+// console.log(multiLineParameters);
+
+
 //* ==========================================
 //* DEFAULT Parameters
 //* =========================================
@@ -92,6 +106,17 @@ console.log(name);
 //? Default function parameters allow named parameters to be initialized with default values if no value or undefined is passed.
 
 //! Write a function to find sum of two numbers? What if during function call user only passed one argument?
+
+
+// function sum2(a=7 , b=10){
+//     console.log(a+b);
+    
+// }
+
+// sum2(10, 20);
+// sum2();
+
+
 
 //* ==========================================
 //*  FAT ARROW FUNCTION
@@ -108,13 +133,18 @@ console.log(name);
 
 // todo NOTES
 
+const summ = (a, b) => console.log(a+b);
+    
+
+summ(10,20)
+
 // //?🚀 1: If the function body consists of a single expression, the braces {} and the return keyword can be omitted.
 // const sum = (a, b) => `The sum of ${a} and ${b} is ${a + b}`;
 // console.log(sum(5, 5));
 
 // //? 🚀 2: If there is only one parameter, the parentheses () around the parameter list can be omitted.
-// const square = (a) => `The square of ${a} is  ${a * a}`;
-// console.log(square(5));
+const square = a => `The square of ${a} is  ${a * a}`;
+console.log(square(5));
 
 // //? 🚀 3: If there are no parameters, use an empty set of parentheses ().
 // const greet = () => console.log("Plz LIKE SHARE & SUBSCRIBE!");
