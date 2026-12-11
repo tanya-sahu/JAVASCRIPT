@@ -146,6 +146,9 @@ summ(10,20)
 const square = a => `The square of ${a} is  ${a * a}`;
 console.log(square(5));
 
+
+
+
 // //? 🚀 3: If there are no parameters, use an empty set of parentheses ().
 // const greet = () => console.log("Plz LIKE SHARE & SUBSCRIBE!");
 // greet();

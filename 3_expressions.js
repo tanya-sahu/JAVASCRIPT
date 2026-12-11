@@ -202,4 +202,4 @@ console.log("5" - 3);
 
 console.log(2 < 12 < 0); // left to right
 
-console.log("20" + 10 + 10);
+console.log("20" + 10 + 10);// left to right

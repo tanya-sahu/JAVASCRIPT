@@ -82,36 +82,30 @@ fruits[5] = "papaya";
  * , thisValue);
  */
 
+// const myForEachArray = fruits.forEach((currEle , index , arr) => {
+//     //console.log(currEle , index , arr);
+//     return '${currEle} , ${index}'
 
+// })
 
-const myForEachArray = fruits.forEach((currEle , index , arr) => {
-    //console.log(currEle , index , arr);
-    return '${currEle} , ${index}'
-    
-})
-
-
-
-console.log(myForEachArray);
+// console.log(myForEachArray);
 
 // ? 4: map function
-//* map() creates a new array from calling a function for every array element. map() 
-// does not change the original array.and can chain other array methods as it returns 
+//* map() creates a new array from calling a function for every array element. map()
+// does not change the original array.and can chain other array methods as it returns
 
 // fruits.map((currEle , index , arr) => {
 //     console.log(currEle , index , arr);
-    
+
 // })
 
+// const myMapArray = fruits.map((currEle , index , arr) => {
+//     //console.log(currEle , index , arr);
+//     return `${currEle} , ${index}`;
 
-const myMapArray = fruits.map((currEle , index , arr) => {
-    //console.log(currEle , index , arr);
-    return `${currEle} , ${index}`;
-    
-})
+// })
 
-console.log(myMapArray);
-
+// console.log(myMapArray);
 
 //todo Practice Time
 //! write a program to Multiply each element with 2
@@ -136,8 +130,6 @@ console.log(myMapArray);
 // console.log(fruits.shift());// removes unshift
 // console.log(fruits);
 
-
-
 //* ==========================================================================
 //*  what if, we want to add or remove anywhere in an elements - p2
 //* ==========================================================================
@@ -152,10 +144,8 @@ console.log(myMapArray);
 
 // console.log(fruits.splice(fruits.length, 0 , "melon"));// not -1
 
-
 // console.log(fruits.splice(1 , 2, "gauva" , "litchi") )// return deleted in array
 // console.log(fruits);
-
 
 //todo Challenge time
 // 1: Add Dec at the end of an array?
@@ -177,51 +167,115 @@ console.log(myMapArray);
 // syntax
 // indexOf(searchElement);
 // indexOf(searchElement, fromIndex);
-console.log(fruits.indexOf("muskmelon"));
+// console.log(fruits.indexOf("muskmelon"));
+// console.log(fruits.indexOf("muskmelon" , 3));
+// console.log(fruits.indexOf("banana" , 2));
 
-//? 2: lastIndexOf Method: The lastIndexOf() method of Array instances returns the last index at which a given element can be found in the array, or -1 if it is not present. The array is searched backwards, starting at fromIndex.
+//? 2: lastIndexOf Method: The lastIndexOf() method of Array instances returns the
+// last index at which a given element can be found in the array, or -1 if it is not present. The array is searched backwards, starting at fromIndex.
+
+// let numbers = [0,1,2,3,4,5,6,7,8,2]
+// console.log(numbers.lastIndexOf(2));
+// console.log(numbers.lastIndexOf(2,8));// back
+// console.log(numbers.indexOf(2,8));// forward
 
 //? 3: The includes method checks whether an array includes a certain element, returning true or false.
 // Syntax
 // includes(searchElement)
 // includes(searchElement, fromIndex)
-console.log(fruits.indexOf("muskmelon" , 3));
-console.log(fruits.indexOf("banana" , 2));
 
-
+// console.log(numbers.includes(6));
+// console.log(numbers.includes(6 , 9));
 
 //* =========================================
 //*  Filter in an Array
 //* =========================================
 //? Search +  Filter
-// const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+// const numbers = [1, 2, 3, 4, 5,4, 6, 7, 8,6, 9];
 
-//? 1: find Method: The find method is used to find the first element in an array that satisfies a provided testing function. It returns the first matching element or undefined if no element is found.
+//? 1: find Method: The find method is used to find the first element in an array that satisfies a provided testing function.
+// It returns the first matching element or undefined if no element is found.
 
-//? 2: findIndex Method: The findIndex() method of TypedArray instances returns the index of the first element in a typed array that satisfies the provided testing function. If no elements satisfy the testing function, -1 is returned.
+// const result = numbers.find((currEle , index , arr) => {
+//     return currEle > 5;
+// })
+
+// console.log(result);
+
+//? 2: findIndex Method: The findIndex() method of TypedArray instances returns the
+// index of the first element in a typed array that satisfies the provided testing function.
+//  If no elements satisfy the testing function, -1 is returned.
+// const result = numbers.findIndex((currEle , index , arr) => {
+//     return currEle > 4;
+// })
+
+// console.log(result);
 
 //* 3:  filter Method: The filter method creates a new array with all elements that pass the test implemented by the provided function.
 // syntax:
 //? filter(callbackFn)
 //? filter(callbackFn, thisArg)
 
+// const result2 = numbers.filter((currEle) => {
+//     return currEle > 4;
+// });
+
+// console.log(result2);
+
 // UseCase: In E-commerce website when we want to Remove or delete any product from addToCart page.
 //! Ex. le'ts say user wants to delete value 6.
 // let value = 6;
-// const numbers = [1, 2, 3, 4, 6, 5, 6, 7, 8, 9];
+// // const numbers = [1, 2, 3, 4, 6, 5, 6, 7, 8, 9];
+
+// const result = numbers.filter((currEle) => {
+//   return currEle != value;
+// });
+
+// console.log(result);
 
 // Practice time
 // !Example 2: Filtering Products by Price
-// const products = [
-//   { name: "Laptop", price: 1200 },
-//   { name: "Phone", price: 800 },
-//   { name: "Tablet", price: 300 },
-//   { name: "Smartwatch", price: 150 },
-// ];
+const products = [
+  { name: "Laptop", price: 1200 },
+  { name: "Phone", price: 800 },
+  { name: "Tablet", price: 300 },
+  { name: "Smartwatch", price: 150 },
+];
 // Filter products with a price less than or equal to 500
 
+const filteredProducts = products.filter((currEle) => {
+  return currEle.price <= 500;
+});
+
+console.log(filteredProducts);
+
 // //! Filter unique values
-// const numbers = [1, 2, 3, 4, 6, 5, 6, 7, 8, 9];
+const numbers = [1,2,3,2,4,6,4,9,9];
+
+const uniqueNumbers = numbers.filter((currEle, index, arr) => {
+  const firstIndex = arr.indexOf(currEle, index + 1);
+  const lastIndex = arr.lastIndexOf(currEle, index - 1);
+
+  if (index == 0) {
+    return firstIndex == -1;
+  }
+
+  if (index == arr.length - 1) {
+    return lastIndex == -1;
+  }
+
+  return firstIndex == -1 && lastIndex == -1;
+});
+
+// console.log(uniqueNumbers);
+
+// console.log(new Set(numbers));
+// console.log(...new Set(numbers));
+// console.log(numbers.sort());
+// console.log(numbers);
+
+
+
 
 //* =========================================
 //*  How to Sort and Compare an Array
@@ -229,7 +283,22 @@ console.log(fruits.indexOf("banana" , 2));
 //? How to Sort and Compare an Array
 //? Sorting an Array: The sort method sorts the elements of an array in place and returns the sorted array. By default, it sorts elements as strings.
 
-// const fruits = ["Banana", "Apple", "Orange", "Mango"];
+// Compare method
+
+numbers.sort((a, b) => b-a);
+
+// if(a>b) return 1 => switch order
+// if(a<b) return -1 keep
+
+console.log(numbers);
+
+
+const fruit1s = ["Banana", "Apple", "Orange", "Mango"];
+fruit1s.sort((a, b) => b-a);
+console.log(fruit1s);
+
+
+
 
 //* =========================================
 //*  Very Important Array Methods
