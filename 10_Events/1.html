@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Event Handling Revision</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 25px;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 10px;
+            max-width: 750px;
+        }
+
+        h1, h2 {
+            color: #243b65;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin: 8px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #3157a4;
+            color: white;
+        }
+
+        .output {
+            color: green;
+            font-weight: bold;
+        }
+
+        pre {
+            background: #eee;
+            padding: 12px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>JavaScript Event Handling</h1>
+<p>Three ways of writing JavaScript event handlers.</p>
+
+<!-- ================================= -->
+<!-- 1. INLINE EVENT HANDLER -->
+<!-- ================================= -->
+
+<div class="container">
+
+    <h2>1. Inline Event Handler</h2>
+
+    <p>
+        JavaScript code is written directly inside
+        the HTML element using an event attribute.
+    </p>
+
+    <pre>
+&lt;button onclick="showMessage()"&gt;
+    Click Me
+&lt;/button&gt;
+
+&lt;script&gt;
+function showMessage() {
+    alert("Hello Tanya!");
+}
+&lt;/script&gt;
+    </pre>
+
+    <button onclick="inlineFunction()">
+        Inline Click Me
+    </button>
+
+    <p id="result1" class="output"></p>
+
+    <script>
+        function inlineFunction() {
+            document.getElementById("result1").innerHTML =
+                "Inline Event Handler Working!";
+        }
+    </script>
+
+    <h3>Important Points:</h3>
+    <ul>
+        <li>Event is written inside HTML.</li>
+        <li>Uses attributes like onclick, onmouseover.</li>
+        <li>Easy for small programs.</li>
+        <li>Mixes HTML and JavaScript.</li>
+    </ul>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- 2. DOM EVENT HANDLER -->
+<!-- ================================= -->
+
+<div class="container">
+
+    <h2>2. DOM Event Handler</h2>
+
+    <p>
+        Event handling is done through JavaScript
+        by selecting an HTML element and assigning
+        a function to its event property.
+    </p>
+
+    <pre>
+&lt;button id="btn"&gt;Click Me&lt;/button&gt;
+
+&lt;script&gt;
+let btn = document.getElementById("btn");
+
+btn.onclick = function() {
+    alert("DOM Event Handler!");
+};
+&lt;/script&gt;
+    </pre>
+
+    <button id="domBtn">DOM Handler Click</button>
+
+    <p id="result2" class="output"></p>
+
+    <script>
+        let domBtn = document.getElementById("domBtn");
+
+        domBtn.onclick = function() {
+            document.getElementById("result2").innerHTML =
+                "DOM Event Handler Working!";
+        };
+    </script>
+
+    <h3>Important Points:</h3>
+    <ul>
+        <li>JavaScript is separate from HTML.</li>
+        <li>Uses DOM selection methods.</li>
+        <li>Uses properties like onclick.</li>
+        <li>Only one handler per event property;
+            assigning another replaces the previous one.</li>
+    </ul>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- 3. ADD EVENT LISTENER -->
+<!-- ================================= -->
+
+<div class="container">
+
+    <h2>3. addEventListener()</h2>
+
+    <p>
+        It attaches an event handler to an HTML element
+        without overwriting other event listeners.
+    </p>
+
+    <pre>
+&lt;button id="listenerBtn"&gt;Click Me&lt;/button&gt;
+
+&lt;script&gt;
+let btn = document.getElementById("listenerBtn");
+
+btn.addEventListener("click", function() {
+    alert("Event Listener Working!");
+});
+&lt;/script&gt;
+    </pre>
+
+    <button id="listenerBtn">Event Listener Click</button>
+
+    <p id="result3" class="output"></p>
+
+    <script>
+        let listenerBtn =
+            document.getElementById("listenerBtn");
+
+        listenerBtn.addEventListener("click", function() {
+            document.getElementById("result3").innerHTML =
+                "First Event Listener Working!";
+        });
+
+        listenerBtn.addEventListener("click", function() {
+            document.getElementById("result3").innerHTML +=
+                " Second Listener Also Working!";
+        });
+    </script>
+
+    <h3>Important Points:</h3>
+    <ul>
+        <li>Uses addEventListener() method.</li>
+        <li>Syntax: element.addEventListener(event, function).</li>
+        <li>Multiple handlers can be attached to same event.</li>
+        <li>Does not overwrite existing listeners.</li>
+        <li>Supports options like once, capture and passive.</li>
+    </ul>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- DIFFERENCE TABLE -->
+<!-- ================================= -->
+
+<div class="container">
+
+    <h2>Difference Between Three Methods</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>Feature</th>
+            <th>Inline</th>
+            <th>DOM Handler</th>
+            <th>Event Listener</th>
+        </tr>
+
+        <tr>
+            <td>Code Location</td>
+            <td>HTML</td>
+            <td>JavaScript</td>
+            <td>JavaScript</td>
+        </tr>
+
+        <tr>
+            <td>Syntax</td>
+            <td>onclick</td>
+            <td>element.onclick</td>
+            <td>addEventListener()</td>
+        </tr>
+
+        <tr>
+            <td>Multiple handlers</td>
+            <td>Not directly</td>
+            <td>No, property gets replaced</td>
+            <td>Yes</td>
+        </tr>
+
+        <tr>
+            <td>Recommended</td>
+            <td>No</td>
+            <td>Simple cases</td>
+            <td>Yes</td>
+        </tr>
+    </table>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- EVENT OBJECT -->
+<!-- ================================= -->
+
+<div class="container">
+
+    <h2>Event Object</h2>
+
+    <p>
+        The event object contains information about
+        the event that occurred.
+    </p>
+
+    <pre>
+button.addEventListener("click", function(event) {
+    console.log(event);
+    console.log(event.target);
+});
+    </pre>
+
+    <button id="eventObjectBtn">Check Event Object</button>
+
+    <p id="result4" class="output"></p>
+
+    <script>
+        document.getElementById("eventObjectBtn")
+        .addEventListener("click", function(event) {
+
+            document.getElementById("result4").innerHTML =
+                "Event Type: " + event.type +
+                " | Target: " + event.target.tagName;
+        });
+    </script>
+
+    <ul>
+        <li>event.type: Type of event.</li>
+        <li>event.target: Element that triggered event.</li>
+        <li>event.preventDefault(): Prevents default browser action.</li>
+        <li>event.stopPropagation(): Stops event bubbling.</li>
+    </ul>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- EXAM QUESTIONS -->
+<!-- ================================= -->
+
+<div class="container">
+
+    <h2>Important Exam Questions</h2>
+
+    <h3>Q1. What is an Event?</h3>
+    <p>
+        An event is an action that occurs in the browser,
+        such as clicking, typing, hovering or submitting
+        a form.
+    </p>
+
+    <h3>Q2. What is an Event Handler?</h3>
+    <p>
+        An event handler is a function that executes
+        when a particular event occurs.
+    </p>
+
+    <h3>Q3. What is addEventListener()?</h3>
+    <p>
+        It is a JavaScript method used to attach one
+        or more event handlers to an HTML element.
+    </p>
+
+    <h3>Q4. Difference between onclick and addEventListener?</h3>
+    <p>
+        onclick allows only one assigned handler per
+        event property, whereas addEventListener()
+        allows multiple handlers.
+    </p>
+
+    <h3>Q5. Name some common JavaScript events.</h3>
+    <ul>
+        <li>click</li>
+        <li>dblclick</li>
+        <li>mouseover</li>
+        <li>mouseout</li>
+        <li>keydown</li>
+        <li>keyup</li>
+        <li>submit</li>
+        <li>change</li>
+        <li>load</li>
+    </ul>
+
+</div>
+
+<footer style="text-align:center; padding:20px;">
+    <h3>JavaScript Revision Completed!</h3>
+    <p>Practice all three methods yourself.</p>
+</footer>
+
+</body>
+</html>

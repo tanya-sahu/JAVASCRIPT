@@ -19,7 +19,7 @@
 //? Arrays in JavaScript can be created using the Array constructor or with array literals (square brackets []).
 
 //? Using Array constructor
-let fruits = new Array("mango", "orange", "apple", 100);
+// let fruits = new Array("mango", "orange", "apple", 100);
 // console.log(fruits);
 
 // //? Using array literal
@@ -41,9 +41,9 @@ let fruits = new Array("mango", "orange", "apple", 100);
 // //* =====================================
 // //?👉  Modifying Elements: You can modify array elements by assigning new values to specific indices.
 
-fruits[3] = "banana"; // not with at
+// fruits[3] = "banana"; // not with at
 
-fruits[5] = "papaya";
+// fruits[5] = "papaya";
 
 // console.log(fruits);
 
@@ -235,37 +235,37 @@ fruits[5] = "papaya";
 
 // Practice time
 // !Example 2: Filtering Products by Price
-const products = [
-  { name: "Laptop", price: 1200 },
-  { name: "Phone", price: 800 },
-  { name: "Tablet", price: 300 },
-  { name: "Smartwatch", price: 150 },
-];
-// Filter products with a price less than or equal to 500
+// const products = [
+//   { name: "Laptop", price: 1200 },
+//   { name: "Phone", price: 800 },
+//   { name: "Tablet", price: 300 },
+//   { name: "Smartwatch", price: 150 },
+// ];
+// // Filter products with a price less than or equal to 500
 
-const filteredProducts = products.filter((currEle) => {
-  return currEle.price <= 500;
-});
+// const filteredProducts = products.filter((currEle) => {
+//   return currEle.price <= 500;
+// });
 
-console.log(filteredProducts);
+// console.log(filteredProducts);
 
 // //! Filter unique values
-const numbers = [1,2,3,2,4,6,4,9,9];
+// const numbers = [1,2,3,2,4,6,4,9,9];
 
-const uniqueNumbers = numbers.filter((currEle, index, arr) => {
-  const firstIndex = arr.indexOf(currEle, index + 1);
-  const lastIndex = arr.lastIndexOf(currEle, index - 1);
+// const uniqueNumbers = numbers.filter((currEle, index, arr) => {
+//   const firstIndex = arr.indexOf(currEle, index + 1);
+//   const lastIndex = arr.lastIndexOf(currEle, index - 1);
 
-  if (index == 0) {
-    return firstIndex == -1;
-  }
+//   if (index == 0) {
+//     return firstIndex == -1;
+//   }
 
-  if (index == arr.length - 1) {
-    return lastIndex == -1;
-  }
+//   if (index == arr.length - 1) {
+//     return lastIndex == -1;
+//   }
 
-  return firstIndex == -1 && lastIndex == -1;
-});
+//   return firstIndex == -1 && lastIndex == -1;
+// });
 
 // console.log(uniqueNumbers);
 
@@ -285,17 +285,17 @@ const uniqueNumbers = numbers.filter((currEle, index, arr) => {
 
 // Compare method
 
-numbers.sort((a, b) => b-a);
+// numbers.sort((a, b) => b-a);
 
-// if(a>b) return 1 => switch order
-// if(a<b) return -1 keep
+// // if(a>b) return 1 => switch order
+// // if(a<b) return -1 keep
 
-console.log(numbers);
+// console.log(numbers);
 
 
-const fruit1s = ["Banana", "Apple", "Orange", "Mango"];
-fruit1s.sort((a, b) => b-a);
-console.log(fruit1s);
+// const fruit1s = ["Banana", "Apple", "Orange", "Mango"];
+// fruit1s.sort((a, b) => b-a);
+// console.log(fruit1s);
 
 
 
@@ -315,9 +315,44 @@ console.log(fruit1s);
 // map() does not change the original array.
 
 // Original array of numbers
-// const numbers = [1, 2, 3, 4, 5];
+//  const numbers = [1, 2, 3, 4, 5];
 
-// Using map to square each number and create a new array
+// // Using map to square each number and create a new array
+// const squaredNumbers = numbers.map((currEle) => currEle*currEle);
+// console.log(squaredNumbers);
+
+
+ /*2:Using the map method, write a function that takes an array of 
+numbers and returns a new array where each number is squared, but 
+only if it's an even number */
+
+// const squaredNumbers2 = numbers.map((currEle) => {
+
+//     if(currEle % 2 == 0){
+//         return currEle*currEle;
+//     }
+// }).filter((currEle) => currEle != undefined);
+
+// const squaredNumbers3 = numbers.filter((currEle) => {
+
+//     if(currEle % 2 == 0){
+//         return currEle*currEle;
+//     }
+// });
+// console.log(squaredNumbers2);
+// console.log(squaredNumbers3);
+
+
+/**3:Using the map method, write a function that takes an array of 
+names and returns a new array where each name is prefixed with "Mr”.  */
+
+// const names = ["Ayush" , "Aryan" , "Vaibhav" , "Shreyan"];
+// const newNames = names.map((currEle) => "Mr " + currEle);
+// console.log(newNames);
+
+// 
+// 
+
 
 //? Reduce method
 // The reduce method in JavaScript is used to accumulate or reduce an array to a single value. It iterates over the elements of an array and applies a callback function to each element, updating an accumulator value with the result. The reduce method takes a callback function as its first argument and an optional initial value for the accumulator as the second argument.
@@ -333,3 +368,27 @@ console.log(fruit1s);
 // index (optional): The index of the current element being processed.
 // array (optional): The array reduce was called upon.
 // initialValue (optional): An initial value for the accumulator. If not provided, the first element of the array is used as the initial accumulator value.
+
+
+/**Write a JavaScript function that calculates the total price of items 
+in a shopping cart. The function should take an array of item prices 
+as input and return the total price. */
+
+
+const products = [
+  { name: "Laptop", price: 1200 },
+  { name: "Phone", price: 800 },
+  { name: "Tablet", price: 300 },
+  { name: "Smartwatch", price: 150 },
+];
+
+const totalPrice = products.reduce((accum , currEle) => {
+     return accum+currEle.price;
+}, 0)
+
+console.log(totalPrice);
+
+
+
+
+

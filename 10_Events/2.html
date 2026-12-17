@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Keyboard Events</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f4f9;
+            padding: 25px;
+            line-height: 1.6;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 750px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            margin: 10px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #3157a4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        pre {
+            background: #eee;
+            padding: 12px;
+            overflow-x: auto;
+        }
+
+        .output {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>JavaScript Keyboard Events</h1>
+
+<p>
+Keyboard events occur when a user presses or releases
+a key on the keyboard.
+</p>
+
+
+<!-- 1. KEYDOWN -->
+
+<div class="box">
+
+    <h2>1. keydown Event</h2>
+
+    <p>
+        keydown event occurs when a key is pressed down.
+    </p>
+
+    <h3>Example:</h3>
+
+    <pre>
+document.addEventListener("keydown", function(event) {
+    console.log("Key Pressed: " + event.key);
+});
+    </pre>
+
+    <p>Press any key on your keyboard:</p>
+
+    <input type="text" id="input1"
+    placeholder="Type something here">
+
+    <p id="output1" class="output"></p>
+
+    <script>
+        document.getElementById("input1")
+        .addEventListener("keydown", function(event) {
+
+            document.getElementById("output1").innerHTML =
+                "Key Down: " + event.key;
+        });
+    </script>
+
+    <ul>
+        <li>Fires when key is pressed down.</li>
+        <li>Can repeat while key is held down.</li>
+        <li>Example: Games, keyboard shortcuts.</li>
+    </ul>
+
+</div>
+
+
+<!-- 2. KEYUP -->
+
+<div class="box">
+
+    <h2>2. keyup Event</h2>
+
+    <p>
+        keyup event occurs when a pressed key is released.
+    </p>
+
+    <h3>Example:</h3>
+
+    <pre>
+document.addEventListener("keyup", function(event) {
+    console.log("Key Released: " + event.key);
+});
+    </pre>
+
+    <p>Type and release any key:</p>
+
+    <input type="text" id="input2"
+    placeholder="Type and release a key">
+
+    <p id="output2" class="output"></p>
+
+    <script>
+        document.getElementById("input2")
+        .addEventListener("keyup", function(event) {
+
+            document.getElementById("output2").innerHTML =
+                "Key Released: " + event.key;
+        });
+    </script>
+
+    <ul>
+        <li>Fires when key is released.</li>
+        <li>Useful for detecting completion of key press.</li>
+    </ul>
+
+</div>
+
+
+<!-- 3. KEY -->
+
+<div class="box">
+
+    <h2>3. event.key</h2>
+
+    <p>
+        event.key returns the actual value or name
+        of the key pressed.
+    </p>
+
+    <pre>
+document.addEventListener("keydown", function(event) {
+    console.log(event.key);
+});
+    </pre>
+
+    <input type="text" id="input3"
+    placeholder="Try A, Enter, Space, ArrowUp">
+
+    <p id="output3" class="output"></p>
+
+    <script>
+        document.getElementById("input3")
+        .addEventListener("keydown", function(event) {
+
+            document.getElementById("output3").innerHTML =
+                "event.key = " + event.key;
+        });
+    </script>
+
+    <p>Examples:</p>
+    <ul>
+        <li>A key → "a" (or "A" with Shift)</li>
+        <li>Enter → "Enter"</li>
+        <li>Space → " " (space character)</li>
+        <li>ArrowUp → "ArrowUp"</li>
+        <li>Escape → "Escape"</li>
+    </ul>
+
+</div>
+
+
+<!-- 4. EVENT.CODE -->
+
+<div class="box">
+
+    <h2>4. event.code</h2>
+
+    <p>
+        event.code identifies the physical keyboard key
+        that was pressed.
+    </p>
+
+    <pre>
+document.addEventListener("keydown", function(event) {
+    console.log(event.code);
+});
+    </pre>
+
+    <input type="text" id="input4"
+    placeholder="Press any key">
+
+    <p id="output4" class="output"></p>
+
+    <script>
+        document.getElementById("input4")
+        .addEventListener("keydown", function(event) {
+
+            document.getElementById("output4").innerHTML =
+                "event.code = " + event.code;
+        });
+    </script>
+
+    <p>Examples:</p>
+    <ul>
+        <li>A key → KeyA</li>
+        <li>Enter → Enter</li>
+        <li>Space → Space</li>
+        <li>ArrowUp → ArrowUp</li>
+    </ul>
+
+</div>
+
+
+<!-- 5. EVENT.REPEAT -->
+
+<div class="box">
+
+    <h2>5. event.repeat</h2>
+
+    <p>
+        event.repeat tells whether a key is being held
+        down and repeating.
+    </p>
+
+    <pre>
+document.addEventListener("keydown", function(event) {
+    console.log(event.repeat);
+});
+    </pre>
+
+    <input type="text" id="input5"
+    placeholder="Hold any key">
+
+    <p id="output5" class="output"></p>
+
+    <script>
+        document.getElementById("input5")
+        .addEventListener("keydown", function(event) {
+
+            document.getElementById("output5").innerHTML =
+                "Key: " + event.key +
+                " | Repeat: " + event.repeat;
+        });
+    </script>
+
+    <ul>
+        <li>false = First key press.</li>
+        <li>true = Key is repeating while held down.</li>
+    </ul>
+
+</div>
+
+
+<!-- 6. PRACTICAL EXAMPLE -->
+
+<div class="box">
+
+    <h2>6. Practical: Character Counter</h2>
+
+    <p>Type something in the input box.</p>
+
+    <input type="text" id="textInput"
+    placeholder="Start typing...">
+
+    <p id="counter" class="output">Characters: 0</p>
+
+    <pre>
+textInput.addEventListener("keyup", function() {
+    counter.innerHTML =
+        "Characters: " + textInput.value.length;
+});
+    </pre>
+
+    <script>
+        let textInput =
+            document.getElementById("textInput");
+
+        let counter =
+            document.getElementById("counter");
+
+        textInput.addEventListener("keyup", function() {
+
+            counter.innerHTML =
+                "Characters: " + textInput.value.length;
+        });
+    </script>
+
+</div>
+
+
+<!-- 7. MODIFIER KEYS -->
+
+<div class="box">
+
+    <h2>7. Modifier Keys</h2>
+
+    <p>
+        Modifier keys are used with other keys.
+    </p>
+
+    <pre>
+document.addEventListener("keydown", function(event) {
+
+    if (event.ctrlKey && event.key === "s") {
+        event.preventDefault();
+        alert("Ctrl + S Pressed!");
+    }
+
+});
+    </pre>
+
+    <p>Try pressing Ctrl + S while this page is active.</p>
+
+    <p class="output">
+        Ctrl + S shortcut example.
+    </p>
+
+    <ul>
+        <li>event.ctrlKey</li>
+        <li>event.shiftKey</li>
+        <li>event.altKey</li>
+        <li>event.metaKey</li>
+    </ul>
+
+</div>
+
+
+<!-- 8. DIFFERENCE TABLE -->
+
+<div class="box">
+
+    <h2>Difference Between Keyboard Events</h2>
+
+    <table border="1" cellpadding="10"
+    cellspacing="0">
+
+        <tr>
+            <th>Event</th>
+            <th>Meaning</th>
+        </tr>
+
+        <tr>
+            <td>keydown</td>
+            <td>When key is pressed</td>
+        </tr>
+
+        <tr>
+            <td>keyup</td>
+            <td>When key is released</td>
+        </tr>
+
+        <tr>
+            <td>keypress</td>
+            <td>Legacy event, deprecated</td>
+        </tr>
+
+    </table>
+
+</div>
+
+
+<!-- 9. EXAM QUESTIONS -->
+
+<div class="box">
+
+    <h2>Important Exam Questions</h2>
+
+    <h3>Q1. What are keyboard events?</h3>
+
+    <p>
+        Keyboard events are events generated when
+        a user presses or releases a keyboard key.
+    </p>
+
+    <h3>Q2. Explain keydown and keyup.</h3>
+
+    <p>
+        keydown occurs when a key is pressed.
+        keyup occurs when a key is released.
+    </p>
+
+    <h3>Q3. What is event.key?</h3>
+
+    <p>
+        It returns the value or name of the key pressed.
+    </p>
+
+    <h3>Q4. Difference between event.key and event.code?</h3>
+
+    <p>
+        event.key returns the key value, whereas
+        event.code identifies the physical key position.
+    </p>
+
+    <h3>Q5. What is event.repeat?</h3>
+
+    <p>
+        It returns true when a key is held down and
+        the browser generates repeated keydown events.
+    </p>
+
+    <h3>Q6. What is event.preventDefault()?</h3>
+
+    <p>
+        It prevents the default action associated
+        with an event.
+    </p>
+
+</div>
+
+
+<footer style="text-align:center;padding:20px;">
+    <h2>Keyboard Events Revision Completed!</h2>
+    Practice all examples yourself.
+</footer>
+
+</body>
+</html>
